@@ -3,7 +3,7 @@
 # Usage: mount-laptop.sh <laptop-ip>
 
 IP="$1"
-USER="kshiyo"      # change this
+USER="kshiyo"      
 REMOTE_PATH="/home/$USER"
 MOUNT_POINT="$HOME/EUROPA"
 

@@ -28,7 +28,7 @@ WALL_NAME=$(basename "$WALLPAPER")
 COLOR=$(jq -r --arg wall "$WALL_NAME" '.[$wall] // empty' "$CACHE_FILE")
 
 if [[ -z "$COLOR" ]]; then
-    echo "⏳ Generating accent color for $WALL_NAME"
+    echo " Generating accent color for $WALL_NAME"
     COLOR=$(python3 -c "
 from colorthief import ColorThief
 import colorsys
@@ -51,7 +51,7 @@ print('#%02x%02x%02x' % accent_color)
     tmpfile=$(mktemp)
     jq --arg wall "$WALL_NAME" --arg color "$COLOR" '.[$wall] = $color' "$CACHE_FILE" > "$tmpfile" && mv "$tmpfile" "$CACHE_FILE"
 else
-    echo "⚡ Using cached color for $WALL_NAME"
+    echo "Using cached color for $WALL_NAME"
 fi
 
 # Keep it raw and powerful
@@ -100,7 +100,7 @@ magick "$WALLPAPER" -resize 960x540 -blur 0x32 $HOME/.cache/wall.blur &
 #Apply Spicetify
 spicetify apply -q -n
 
-echo "✅ Accent color $COLOR applied, wallpaper set to $WALL_NAME"
+echo "Accent color $COLOR applied, wallpaper set to $WALL_NAME"
 
 
 # Material-style transformation

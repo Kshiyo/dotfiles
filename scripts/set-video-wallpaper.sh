@@ -24,7 +24,7 @@ fi
 VIDEO_NAME=$(basename "$VIDEO")
 
 # ALWAYS extract the middle frame first (needed for wall.thmb and wall.blur)
-echo "🎬 Processing video: $VIDEO_NAME"
+echo " Processing video: $VIDEO_NAME"
 
 # Get video duration in seconds using ffprobe
 echo " Getting video duration..."
@@ -38,10 +38,10 @@ fi
 # Calculate middle timestamp (duration / 2)
 MIDDLE_TIMESTAMP=$(python3 -c "print(f'{float('$DURATION') / 2:.2f}')")
 
-echo "⏱️  Video duration: ${DURATION}s, extracting frame at: ${MIDDLE_TIMESTAMP}s"
+echo " Video duration: ${DURATION}s, extracting frame at: ${MIDDLE_TIMESTAMP}s"
 
 # Extract middle frame using ffmpeg (ALWAYS, regardless of cache)
-echo "🖼️  Extracting middle frame..."
+echo " Extracting middle frame..."
 ffmpeg -i "$VIDEO" -ss "$MIDDLE_TIMESTAMP" -frames:v 1 -q:v 2 -y "$TEMP_FRAME" -loglevel quiet
 
 if [[ ! -f "$TEMP_FRAME" ]]; then
@@ -81,7 +81,7 @@ except Exception as e:
 ")
 
     if [[ -z "$COLOR" ]] || [[ "$COLOR" == *"Error"* ]]; then
-        echo "❌ Failed to extract accent color from frame"
+        echo " Failed to extract accent color from frame"
         exit 1
     fi
 
@@ -132,9 +132,9 @@ mpvpaper -o "no-audio loop" DP-1 "$VIDEO" &
 #Apply Spicetify
 spicetify apply -q -n
 
-echo "✅ Video wallpaper set! Accent color $COLOR applied for $VIDEO_NAME"
-echo "🎯 Accent color extracted from middle frame at ${MIDDLE_TIMESTAMP}s"
-echo "📁 Thumbnail and blur files updated in ~/.cache/"
+echo " Video wallpaper set! Accent color $COLOR applied for $VIDEO_NAME"
+echo " Accent color extracted from middle frame at ${MIDDLE_TIMESTAMP}s"
+echo " Thumbnail and blur files updated in ~/.cache/"
 
 # Clean up temp frame (optional - you can comment this out if you want to keep it)
 # rm -f "$TEMP_FRAME"

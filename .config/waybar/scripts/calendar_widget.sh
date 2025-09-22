@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 # Configuration path
-CONFIG_PATH="/home/kshiyo/.config/eww/calendar/"
+CONFIG_PATH="$HOME/.config/eww/calendar/"
 
 # Check if the calendar window is currently open
 if eww -c "$CONFIG_PATH" active-windows | grep -q "calendar"; then

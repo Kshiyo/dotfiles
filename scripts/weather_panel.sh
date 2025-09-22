@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 
 # City coordinates
-LAT="26.799682"
-LON="81.016385"
-CITY="Lucknow"
+LAT=""
+LON=""
+CITY=""
 
 # Check if coordinates are set
 if [[ -z "$LAT" || -z "$LON" ]]; then

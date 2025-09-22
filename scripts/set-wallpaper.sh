@@ -38,8 +38,8 @@ done
 
 # If it's a video file, call the video wallpaper script
 if [[ "$IS_VIDEO" == true ]]; then
-    echo "🎬 Video file detected: $(basename "$WALLPAPER")"
-    echo "📞 Calling video wallpaper script..."
+    echo " Video file detected: $(basename "$WALLPAPER")"
+    echo " Calling video wallpaper script..."
 
     # Replace this with the path to your video wallpaper script
     VIDEO_SCRIPT="$HOME/scripts/set-video-wallpaper.sh"
@@ -48,8 +48,8 @@ if [[ "$IS_VIDEO" == true ]]; then
         "$VIDEO_SCRIPT" "$WALLPAPER"
         exit $?
     else
-        echo "❌ Video wallpaper script not found: $VIDEO_SCRIPT"
-        echo "💡 Please create the video wallpaper script or update the path in this script"
+        echo " Video wallpaper script not found: $VIDEO_SCRIPT"
+        echo " Please create the video wallpaper script or update the path in this script"
         exit 1
     fi
 fi
@@ -59,7 +59,7 @@ fi
 #Kill mpvpaper if video wallpaper already running
 pkill mpvpaper
 
-echo "🖼️  Image file detected: $(basename "$WALLPAPER")"
+echo " Image file detected: $(basename "$WALLPAPER")"
 
 WALL_NAME=$(basename "$WALLPAPER")
 
@@ -67,7 +67,7 @@ WALL_NAME=$(basename "$WALLPAPER")
 COLOR=$(jq -r --arg wall "$WALL_NAME" '.[$wall] // empty' "$CACHE_FILE")
 
 if [[ -z "$COLOR" ]]; then
-    echo "⏳ Generating accent color for $WALL_NAME"
+    echo " Generating accent color for $WALL_NAME"
     COLOR=$(python3 -c "
 from colorthief import ColorThief
 import colorsys
@@ -87,7 +87,7 @@ print('#%02x%02x%02x' % accent_color)
     tmpfile=$(mktemp)
     jq --arg wall "$WALL_NAME" --arg color "$COLOR" '.[$wall] = $color' "$CACHE_FILE" > "$tmpfile" && mv "$tmpfile" "$CACHE_FILE"
 else
-    echo "⚡ Using cached color for $WALL_NAME"
+    echo "Using cached color for $WALL_NAME"
 fi
 
 MAT_COLOR="$COLOR"
@@ -127,4 +127,4 @@ magick "$WALLPAPER" -resize 960x540 -blur 0x32 $HOME/.cache/wall.blur &
 #Apply Spicetify
 spicetify apply -q -n
 
-echo "✅ Accent color $COLOR applied, wallpaper set to $WALL_NAME"
+echo " Accent color $COLOR applied, wallpaper set to $WALL_NAME"

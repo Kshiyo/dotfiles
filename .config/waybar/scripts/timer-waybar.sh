@@ -57,8 +57,8 @@ else
         touch "$ALERTED_FILE"
         (
             notify-send "Timer" "Time's up!"
-            mpv /home/kshiyo/.config/waybar/assets/timer_notification.mp3 --volume=150 --no-terminal --really-quiet    
+            mpv $HOME/.config/waybar/assets/timer_notification.mp3 --volume=150 --no-terminal --really-quiet    
         ) &
     fi
-    echo "󰔛" # Hide text on bar when finished
+    echo "󰔛" 
 fi

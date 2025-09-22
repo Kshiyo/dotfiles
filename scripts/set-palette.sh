@@ -111,7 +111,7 @@ templates=("$TEMPLATE_DIR"/*)
 shopt -u nullglob
 
 if [ ${#templates[@]} -eq 0 ]; then
-    echo "❌ No templates found in $TEMPLATE_DIR" >&2
+    echo "No templates found in $TEMPLATE_DIR" >&2
     exit 1
 fi
 
