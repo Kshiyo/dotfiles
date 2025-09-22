@@ -1,0 +1,325 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 24,
+    "spacing": 5,
+    "on-sigusr1": "toggle",
+    "reload_style_on_change": true, 
+    "modules-left": ["hyprland/workspaces","custom/musicStatus", "custom/music","cava","group/expand2","custom/expand2"],
+    "modules-center": ["custom/date","clock", "custom/timer"],
+    "modules-right": ["custom/activeWindow","group/expand", "custom/notifications", "custom/power"],
+   "hyprland/workspaces": {
+    "format": "{icon}",
+    "format-icons": {
+        "1": "1",
+        "2": "2", 
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "10": "10",
+        "default": "•"
+    },
+    "persistent-workspaces": {
+        "DP-1": [ 1 ],
+        "HDMI-A-2": [ 2 ]
+    }
+},
+
+"image": {
+     "exec":"~/.config/waybar/scripts/spotify_cover.sh",
+     "size": 16,
+     "interval": 30,  
+},
+
+
+"group/expand": {
+            "orientation": "horizontal",
+            "drawer": {
+                "transition-duration": 600,
+                "transition-to-left": false,
+                "click-to-reveal": false
+            },
+            "modules": ["custom/weather","wireplumber", "network", "custom/spotify","tray"],
+        },
+        
+        "group/expand2": {
+            "orientation": "inherit",
+            "drawer": {
+                "transition-duration": 600,
+                "transition-right-to-left": true,
+                "click-to-reveal": false
+            },
+            "modules": ["temperature","memory","cpu",],
+        },
+        
+        
+        "custom/expand": {
+            "format": "",
+            "tooltip": false
+        },
+        "custom/expand2": {
+            "format": "",
+	    "rotate": 180,
+            "tooltip": false
+        },
+        "custom/endpoint":{
+            "format": "|",
+            "tooltip": false
+        },
+    
+
+
+    "clock": {
+        "format": "| {:%H:%M} |",
+    	"tooltip-format": "Open Clocks",
+        "on-click": "gnome-clocks",
+     	"interval": 1,   
+    },
+    
+    
+
+    "custom/date": {
+        "interval": 60,
+    "exec": "date '+%d %A'",
+    "on-click": "/home/kshiyo/.config/waybar/scripts/calendar_widget.sh",
+    "on-click-right": "gnome-calendar",
+    "tooltip-format": "Open Calendar",
+    },
+    
+    
+    
+    "custom/timer": {
+    "format": "{}",
+    "interval": 1,
+    "tooltip-format": "Set Timer",
+    "exec": "/home/kshiyo/.config/waybar/scripts/timer-waybar.sh",
+    "on-click": "/home/kshiyo/.config/waybar/scripts/set-timer.sh"
+    },
+
+
+    "wireplumber": {
+        "format": "\udb81\udd7e {volume}%",
+        "max-volume": 100,
+		"on-click": "pavucontrol",
+        "scroll-step": 5
+    },
+    
+    "custom/runcat": {
+      "exec": "~/.config/waybar/modules/runcat-text/main.py",
+      "return-type": "json"
+    },
+    
+    "battery": {
+        "bat": "BAT1",
+        "interval": 60,
+        "format": "{icon}  {capacity}%",
+        "format-icons": ["\uf244", "\uf243", "\uf242", "\uf241", "\uf240"],
+    },
+    
+    
+    
+    "backlight": {
+        "format": "\udb80\udcdf  {percent}%"
+    },
+    
+    
+    
+    "memory": {
+        "interval": 10,
+        "format": "\uf4bc {used:0.1f}G",
+    "on-click": "kitty btop",
+    },
+    
+    
+    
+    "temperature": {
+        "format": "{temperatureC}°C",
+    "thermal-zone": 1,
+    "interval": 1, 
+    "critical-threshold": 80,
+        "on-click": "gnome-system-monitor resources",
+    },
+    
+    
+    
+    "custom/weather": {
+    "format": "{}",
+    "on-click-right": "gapplication launch org.gnome.Weather",
+    "on-click": "qs ipc call weatherWidget toggle",
+    "tooltip": false,
+    "return-type": "json",
+    "interval": 600,
+    "exec": "/home/kshiyo/.config/waybar/scripts/wttr-test.sh",
+    },
+
+
+
+    "custom/droidcam": {
+    "format": "{}",
+    "tooltip-format": "Droidcam",
+    "interval": 5,
+    "exec": "/home/kshiyo/.config/waybar/scripts/droidcam-status.sh",
+    "on-click": "/home/kshiyo/.config/waybar/scripts/droidcam-toggle.sh"
+    },
+
+	"cava": {
+        // "cava_config": "$XDG_CONFIG_HOME/cava/cava.conf",
+        "framerate": 60,
+        "autosens": 0,
+        "sensitivity": 55,
+        "smooth_buffering": true,
+        "bars": 9,
+        "lower_cutoff_freq": 50,
+        "higher_cutoff_freq": 20000,
+        "hide_on_silence": false,
+        // "format_silent": "quiet",
+        "method": "pulse",
+        "source": "auto",
+        "stereo": true,
+        "reverse": false,
+        "bar_delimiter": 0,
+        "monstercat": false,
+        "waves": true,
+        "noise_reduction": 0.77,
+        "input_delay": 0,
+	"rotate": 270,
+        "format-icons": ["▁", "▂", "▃", "▄", "▅", "▆", "▇", "█" ],
+        "on-click": "kitty cava",
+        "actions": {
+        		
+                   "on-click-right": "mode"
+                   }
+    },
+
+
+    "custom/wallpaper": {
+        "format": " ",
+        "tooltip-format": "Change Wallpaper",
+
+        "on-click": "/home/kshiyo/.config/waybar/scripts/rand-wallpaper.sh"
+    },
+    
+    
+    
+"custom/spotify": {
+
+    "exec": "~/.config/waybar/scripts/spotify-icon.sh",
+    "interval": 1,
+    "on-click": "~/.config/waybar/scripts/spotify-focus.sh",    
+    "tooltip": true,
+    "on-click-middle": "pkill spotify",
+    "return-type": "json",
+},
+
+
+
+ "custom/music": {
+        "format": "{}",
+        "escape": true,
+        "interval": 1,
+        "tooltip": false,
+        "exec": "playerctl --player=spotify,%any metadata --format '{{ title }}'", 
+        "on-click-middle": "playerctl --player=spotify,%any previous",
+	"on-scroll-up": "playerctl --player=spotify,%any volume 0.1+",
+        "on-scroll-down": "playerctl --player=spotify,%any volume 0.1-",
+	"on-click": "qs ipc call playerWidget toggle",
+	"on-click-right": "playerctl --player=spotify,%any next",
+        "max-length": 25, 
+    },
+    
+    "custom/musicStatus": {
+		"format": "{} ",
+		 "escape": true,
+		"interval": 1,
+		"exec": "case $(playerctl --player=spotify,%any status 2>/dev/null) in Playing) echo '';; Paused) echo '';; *) echo '';; esac",
+
+		"on-click": "playerctl --player=spotify,%any play-pause",
+	},
+
+    
+    
+    "custom/activeWindow": {
+        "format": "{}",
+        "interval": 1,
+        "tooltip": false,
+        "on-click": "rofi -show drun -show-icons",
+	"on-click-middle":"$HOME/scripts/rand-wallpaper.sh &",
+	"on-click-right": "$HOME/scripts/rofi-wallpaper.sh",
+        "exec": "hyprctl activewindow -j | jq -r 'if .initialTitle == null or .initialTitle == \"\" then \"󰄛 \" else .initialTitle end'",
+        "max-length": 15, 
+    },
+
+    
+
+    "network": {
+        "format": "",
+        "format-ethernet":"\udb83\udc9d",
+        "format-wifi": "{icon}",
+        "format-disconnected": "\udb83\udc9c",
+        "format-icons": ["\udb82\udd2f", "\udb82\udd1f", "\udb82\udd22", "\udb82\udd25", "\udb82\udd28"],
+        "tooltip-format-wifi": "{essid} ({signalStrength}%)",
+        "tooltip-format-ethernet": "Ethernet ({ifname})",
+        "tooltip-format-disconnected": "Disconnected",
+    "on-click": "kitty nmtui"
+    },
+    
+    
+    
+    
+    "bluetooth": {
+        "format": "\udb80\udcaf",
+        "format-disabled": "\udb80\udcb2",
+        "format-connected": "\udb80\udcb1",
+        "tooltip-format": "{controller_alias}\t{controller_address}",
+        "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{device_enumerate}",
+        "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
+    "on-click": "blueman-manager",
+    },
+
+
+
+    "hyprland/language": {
+        "format": "{short}"
+    },
+    
+    "wlr/taskbar": {
+"format": "{icon} ",
+"icon-size": {},
+"icon-theme": "${i_theme}",
+        "spacing": 10,
+"tooltip-format": "{title}",
+"on-click": "activate",
+"on-click-middle": "close",
+"on-click-right": "fullscreen", 
+},
+    
+    "custom/notifications": {
+	    "format": "{}",
+	    "exec": "~/.config/waybar/scripts/notification_widget.sh",
+	    "return-type": "json",
+	    "interval": 3,
+	    "tooltip": true,
+	    "on-click": "qs ipc call sidebarRight toggle",
+	    "on-click-middle": "qs ipc call notificationHandler clearAllNotifications"
+	    
+	},
+
+
+    
+    "custom/power": {
+        "tooltip": false,
+        "on-click": "wlogout -l .config/wlogout/layout_1 -C .config/wlogout/style_1.css -b 6 -T 250 -B 250 -L 200 -R 200 &",
+        "format": "󰐥"
+    },
+    
+    
+    
+    "tray": {
+        "icon-size": 16,
+        "spacing": 16
+    }
+}

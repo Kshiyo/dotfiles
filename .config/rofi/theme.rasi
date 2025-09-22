@@ -1,0 +1,14 @@
+* {
+    main-bg:            #11111b1E;
+    main-fg:            #cdd6f4ff;
+    main-br:            #cba6f7ff;
+    main-ex:            #f5e0dcff;
+    select-bg:          #b4befeff;	
+    accent:             #6787aeFF;
+    accent-bg:          #0A0D111E;
+    text:               #0A0D11FF;
+    text-opp:           #EFF3F6FF;
+    select-fg:          #11111bff;
+    separatorcolor:     transparent;
+    border-color:       transparent;
+}

@@ -1,0 +1,24 @@
+@define-color foreground #ffffff;
+@define-color background #1a1a1a;
+@define-color cursor #ffffff;
+
+@define-color color0 #0d0f0f;
+@define-color color1 #43484a;
+@define-color color2 #484855;
+@define-color color3 #55635e;
+@define-color color4 #686d70;
+@define-color color5 #84817a;
+@define-color color6 #928f88;
+@define-color color7 #efebc9;
+@define-color color8 #373e42;
+@define-color color9 #535a5c;
+@define-color color1 #43484a;
+@define-color color1 #43484a;
+@define-color color1 #43484a;
+@define-color color1 #43484a;
+@define-color color1 #43484a;
+@define-color color1 #43484a;
+
+@define-color accent __PALETTE_ACCENT__;
+@define-color text __PALETTE_TEXT__;
+

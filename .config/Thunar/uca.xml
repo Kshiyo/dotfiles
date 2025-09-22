@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<actions>
+<action>
+	<icon>utilities-terminal</icon>
+	<name>Open Kitty Here</name>
+	<submenu></submenu>
+	<unique-id>1750882283007030-1</unique-id>
+	<command>kitty --working-directory %f</command>
+	<description>Open current directory in Kitty terminal</description>
+	<range></range>
+	<patterns>*</patterns>
+	<startup-notify/>
+	<directories/>
+</action>
+<action>
+	<icon>/home/kshiyo/.config/rofi/icons/wallpaper.png</icon>
+	<name>Set Wallpaper &amp; Theme</name>
+	<submenu></submenu>
+	<unique-id>1752926049908816-1</unique-id>
+	<command>/home/kshiyo/scripts/set-wallpaper.sh %f</command>
+	<description>Set this image as wallpaper and update theme</description>
+	<range>*</range>
+	<patterns>*</patterns>
+	<image-files/>
+	<video-files/>
+</action>
+<action>
+	<icon>vscode</icon>
+	<name>Open With Code</name>
+	<submenu></submenu>
+	<unique-id>1753642977815300-1</unique-id>
+	<command>code %f</command>
+	<description>Open file with VsCode</description>
+	<range>*</range>
+	<patterns>*</patterns>
+	<directories/>
+	<other-files/>
+	<text-files/>
+</action>
+<action>
+	<icon>edge-game</icon>
+	<name>Open With Wine</name>
+	<submenu></submenu>
+	<unique-id>1758030211318473-1</unique-id>
+	<command>wine %f</command>
+	<description></description>
+	<range>*</range>
+	<patterns>*.exe</patterns>
+	<other-files/>
+</action>
+<action>
+	<icon>kdenlive-show-video</icon>
+	<name>Convert VR video</name>
+	<submenu></submenu>
+	<unique-id>1758145058672284-1</unique-id>
+	<command>/home/kshiyo/scripts/ffmpeg-convert.sh %f</command>
+	<description>convert to playable form</description>
+	<range>*</range>
+	<patterns>*</patterns>
+	<video-files/>
+</action>
+</actions>

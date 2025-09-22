@@ -1,0 +1,18 @@
+{
+  "accent": "__PALETTE_ACCENT__",
+  "light10": "__PALETTE_LIGHT10__",
+  "light30": "__PALETTE_LIGHT30__",
+  "light50": "__PALETTE_LIGHT50__",
+  "light70": "__PALETTE_LIGHT70__",
+  "light90": "__PALETTE_LIGHT90__",
+  "dark10": "__PALETTE_DARK10__",
+  "dark30": "__PALETTE_DARK30__",
+  "dark50": "__PALETTE_DARK50__",
+  "dark70": "__PALETTE_DARK70__",
+  "dark80": "__PALETTE_DARK80__",
+  "dark90": "__PALETTE_DARK90__",
+  "muted50": "__PALETTE_MUTED50__",
+  "text": "__PALETTE_TEXT__",
+  "text_opp": "__PALETTE_TEXT_OPP__"
+}
+

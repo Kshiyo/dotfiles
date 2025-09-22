@@ -1,0 +1,143 @@
+* {
+    background-image: none;
+    font-size: 14px;
+}
+
+@import "/home/kshiyo/.config/waybar/theme.css";
+@import "/home/kshiyo/.cache/palette-output/colors-waybar.css";
+
+window {
+    background-color: transparent;
+}
+
+button {
+    color: white;
+    background-color: alpha(@accent, 0.5);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 10%;
+    border-radius: 0px;
+    box-shadow: none;
+    text-shadow: none;
+    animation: gradient_f 20s ease-in infinite;
+}
+
+button:focus {
+    border-width: 1px;
+    box-shadow : 0 4px 8px 0 rgba(0, 0, 0, 0.5);
+    background-color: rgba(255,255,255,0);
+    background-size: 30%;
+}
+
+button:focus#lock {
+    border-radius: 20px;
+    background-color: rgba(255,255,255,0);
+    margin : -25px 0px -25px 0px;
+}
+
+
+button:focus#logout {
+    border-radius: 20px;
+    background-color: rgba(255,255,255,0);
+    margin : -25px 0px -25px 0px;
+}
+
+button:focus#suspend {
+    border-radius: 20px;
+    background-color: rgba(255,255,255,0);
+    margin : -25px 0px -25px 0px;
+}
+
+button:focus#shutdown {
+    border-radius: 20px;
+    background-color: rgba(255,255,255,0);
+    margin : -25px 0px -25px 0px;
+}
+
+button:focus#hibernate {
+    border-radius: 20px;
+    background-color: rgba(255,255,255,0.0);
+    margin : -25px 0px -25px 0px;
+}
+
+button:focus#reboot {
+    border-radius: 20px;
+    background-color: rgba(255,255,255,0.0);
+    margin : -25px 0px -25px 0px;
+}
+
+
+
+button:hover {
+    border-color: rgba(255,255,255,0.2);
+    border-style: solid;
+    border-width: 1px;
+    background-color: @wb-hvr-bg;
+    background-size: 30%;
+    animation: gradient_f 20s ease-in infinite;
+    transition: all 0.3s cubic-bezier(.55,0.0,.28,1.682);
+
+}
+
+button:hover#lock {
+    border-radius: 20px;
+    background-color: rgba(255,255,255,0.03);
+    margin : -25px 0px -25px 0px;
+}
+
+button:hover#logout {
+    border-radius: 20px;
+    background-color: rgba(255,255,255,0.03);
+    margin : -25px 0px -25px 0px;
+}
+
+button:hover#suspend {
+    border-radius: 20px;
+    background-color: rgba(255,255,255,0.03);
+    margin : -25px 0px -25px 0px;
+}
+
+button:hover#shutdown {
+    border-radius: 20px;
+    background-color: rgba(255,255,255,0.03);
+    margin : -25px 0px -25px 0px;
+}
+
+button:hover#hibernate {
+    border-radius: 20px;
+    background-color: rgba(255,255,255,0.03);
+    margin : -25px 0px -25px 0px;
+}
+
+button:hover#reboot {
+    border-radius: 20px;
+    background-color: rgba(255,255,255,0.03);
+    margin : -25px 0px -25px 0px;
+}
+
+#lock {
+    background-image: image(url("/home/kshiyo/.config/wlogout/icons/lock_white.png"));
+    border-radius: 50px 0px 0px 50px;
+}
+
+#logout {
+    background-image: image(url("/home/kshiyo/.config/wlogout/icons/logout_white.png"));
+}
+
+#suspend {
+    background-image: image(url("/home/kshiyo/.config/wlogout/icons/suspend_white.png"));
+}
+
+#shutdown {
+    background-image: image(url("/home/kshiyo/.config/wlogout/icons/shutdown_white.png"));
+}
+
+#hibernate {
+    background-image: image(url("/home/kshiyo/.config/wlogout/icons/hibernate_white.png"));
+}
+
+#reboot {
+    background-image: image(url("/home/kshiyo/.config/wlogout/icons/reboot_white.png"));
+    border-radius: 0px 50px 50px 0px;
+}
+

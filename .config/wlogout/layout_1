@@ -1,0 +1,45 @@
+{
+    "label": "lock",
+    "action": "hyprlock",
+    
+    "keybind": "l"
+}
+
+
+{
+    "label": "shutdown",
+    "action": "shutdown -h now",
+   
+    "keybind": "s"
+}
+
+
+{
+    "label": "logout",
+    "action": "hyprctl dispatch exit 0",
+   
+    "keybind": "e"
+}
+
+
+{
+    "label": "suspend",
+    "action": "hyprlock & disown && systemctl suspend",
+    
+    "keybind": "u"
+}
+
+
+{
+    "label": "hibernate",
+    "action": "systemctl hibernate",
+   
+    "keybind": "h"
+}
+
+{
+    "label": "reboot",
+    "action": "systemctl reboot",
+   
+    "keybind": "r"
+}

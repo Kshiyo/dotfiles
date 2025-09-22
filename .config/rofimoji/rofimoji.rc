@@ -1,0 +1,2 @@
+selector=rofi -config /home/kshiyo/.config/rofi/Mocha/config.rasi
+action=copy

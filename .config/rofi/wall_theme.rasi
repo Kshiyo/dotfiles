@@ -1,0 +1,114 @@
+// Config //
+configuration {
+    modi:                        "filebrowser";
+    show-icons:                  true;
+    drun-display-format:         "{name}";
+    font:                        "JetBrainsMono Nerd Font 10";
+}
+
+
+@theme "~/.config/rofi/theme.rasi"
+
+
+
+// Main //
+window {
+    height:                      26.4em;
+    width:                       60.4em;
+    transparency:                "real";
+    fullscreen:                  false;
+    enabled:                     true;
+    cursor:                      "default";
+    spacing:                     0em;
+    padding:                     0em;
+    border-radius: 31.5px;
+    border:  2;
+    border-color:                @accent;
+    background-color:            @accent-bg;
+}
+
+
+mainbox {
+    enabled:                     true;
+    spacing:                     0em;
+    padding:                     0em 0em 0em 5em;
+    border-radius: 28px;
+    orientation:                 horizontal;
+    children:                    [ "inputbar" , "listbox", "dummy" ];
+    background-image:            url("/home/kshiyo/.cache/wall.blur", width);
+}
+
+
+// Lists //
+listbox {
+    children:                    [ "listview" ];
+    background-color:            transparent;
+}
+
+listview {
+    enabled:                     true;
+    spacing:                     3em;
+    padding:                     3em;
+    columns:                     3;
+    lines:                       1;
+    cycle:                       true;
+    dynamic:                     true;
+    reverse:                     false;
+    fixed-height:                false;
+    fixed-columns:               true;
+    cursor:                      "default";
+    background-color:            transparent;
+    text-color:                  @main-fg;
+}
+
+dummy {
+    width:                       5em;
+    expand:                      false;
+    background-color:            transparent;
+}
+
+// Inputs //
+inputbar {
+    enabled:                     true;
+    children:                    [ "entry" ];
+    background-color:            transparent;
+}
+entry {
+    enabled:                     false;
+}
+
+
+element {
+    enabled: true;
+    orientation: vertical;
+    children: [ "element-icon", "element-text" ];
+    spacing: 0.5em;
+    padding:  2em 0.5em 5em 0.5em;
+    cursor: pointer;
+    border-radius: 28px;
+    background-color: transparent;
+    text-color: @main-fg;
+}
+
+
+element selected.normal {
+    background-color:            @accent;
+    text-color:                  @text;
+}
+
+element-icon {
+    size: 11em;                
+    expand: false;
+    horizontal-align: 0.5;     
+    background-color: transparent;
+    text-color: inherit;
+    cursor: inherit;
+}
+
+element-text {
+    vertical-align: 0.5;     
+    horizontal-align: 0.5;   
+    background-color: transparent;
+    text-color: inherit;
+    cursor: inherit;
+}

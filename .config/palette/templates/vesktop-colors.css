@@ -1,0 +1,79 @@
+/* color options */
+:root {
+    --colors: on; /* off: discord default colors, on: everforest custom colors */
+
+    /* text colors */
+    --text-0: var(--bg-4); /* text on colored elements */
+    --text-1: __PALETTE_LIGHT70__; /* other normally white text */
+    --text-2: __PALETTE_LIGHT70__; /* headings and important text */
+    --text-3: __PALETTE_LIGHT70__; /* normal text */
+    --text-4: __PALETTE_LIGHT50__; /* icon buttons and channels */
+    --text-5: var(--green-5); /* muted channels/chats and timestamps */
+
+    /* background and dark colors */
+    --bg-1: __PALETTE_DARK10__; /* dark buttons when clicked */
+    --bg-2: __PALETTE_DARK30__; /* dark buttons */
+    --bg-3: __PALETTE_DARK70__; /* spacing, secondary elements */
+    --bg-4: #1a1a1a; /* main background color */
+    --hover: var(--bg-2); /* channels and buttons when hovered */
+    --active: var(--bg-1); /* channels and buttons when clicked or selected */
+    --active-2: oklch(0.43 0.0172 231.6); /* extra state for transparent buttons */
+    --message-hover: var(--hover); /* messages when hovered */
+
+    /* accent colors */
+    --accent-1: var(--green-1); /* links and other accent text */
+    --accent-2: var(--green-2); /* small accent elements */
+    --accent-3: var(--green-3); /* accent buttons */
+    --accent-4: var(--green-4); /* accent buttons when hovered */
+    --accent-5: var(--green-5); /* accent buttons when clicked */
+    --accent-new: var(--red-2); /* stuff that's normally red like mute/deafen buttons */
+    --mention: linear-gradient(to right, color-mix(in hsl, var(--accent-2), transparent 90%%) calc(40%%), transparent); /* background of messages that mention you */
+    --mention-hover: linear-gradient(to right, color-mix(in hsl, var(--accent-2), transparent 95%%) calc(40%%), transparent); /* background of messages that mention you when hovered */
+    --reply: linear-gradient(to right, color-mix(in hsl, var(--text-3), transparent 90%%) calc(40%%), transparent); /* background of messages that reply to you */
+    --reply-hover: linear-gradient(to right, color-mix(in hsl, var(--text-3), transparent 95%%) calc(40%%), transparent); /* background of messages that reply to you when hovered */
+
+    /* status indicator colors */
+    --online: var(--green-2); /* change to #40a258 for default */
+    --dnd: var(--red-2); /* change to #d83a41 for default */
+    --idle: var(--yellow-2); /* change to #cc954c for default */
+    --streaming: var(--purple-2); /* change to ##9147ff for default */
+    --offline: var(--text-4); /* change to #82838b for default offline color */
+
+    /* border colors */
+    --border-light: var(--hover); /* general light border color */
+    --border: __PALETTE_DARK50__; /* general normal border color */
+    --border-hover: var(--accent-2); /* border color of panels when hovered */
+    --button-border: hsl(220, 0%%, 100%%, 0.1); /* neutral border color of buttons */
+
+    /* base colors */
+    --red-1: oklch(0.71 0.1285 19.62);
+    --red-2: var(--red-1);
+    --red-3: var(--red-1);
+    --red-4: oklch(0.55 0.1285 19.62);
+    --red-5: oklch(0.38 0.0425 345.78);
+
+    --green-1: __PALETTE_ACCENT__;
+    --green-2: var(--green-1);
+    --green-3: var(--green-1);
+    --green-4: __PALETTE_LIGHT70__;
+    --green-5: __PALETTE_LIGHT70__;
+
+    --blue-1: oklch(0.75 0.0631 185.49);
+    --blue-2: var(--blue-1);
+    --blue-3: var(--blue-1);
+    --blue-4: oklch(0.6 0.0631 185.49);
+    --blue-5: oklch(0.42 0.0345 231.32);
+
+    --yellow-1: oklch(0.81 0.0863 83.7);
+    --yellow-2: var(--yellow-1);
+    --yellow-3: var(--yellow-1);
+    --yellow-4: oklch(0.61 0.0863 83.7);
+    --yellow-5: oklch(0.41 0.0146 101.82);
+
+    --purple-1: oklch(0.75 0.0818 349.18);
+    --purple-2: var(--purple-1);
+    --purple-3: var(--purple-1);
+    --purple-4: oklch(0.57 0.0818 349.18);
+    --purple-5: var(--red-5);
+}
+

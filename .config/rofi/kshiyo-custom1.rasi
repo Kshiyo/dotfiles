@@ -1,0 +1,181 @@
+// Config //
+configuration {
+    modi:                        "drun,recursivebrowser,filebrowser,window";
+    show-icons:                  true;
+     display-drun:               " ";
+    display-run:                 " ";
+    display-recursivebrowser:    " ";
+    display-filebrowser:         " ";
+    display-window:              " ";
+    drun-display-format:         "{name}";
+    window-format:               "{w}{t}";
+    font:                        "JetBrainsMono Nerd Font 9";
+    icon-theme:                  "Papirus";
+filebrowser{
+depth:4;
+}
+}
+
+
+@theme "~/.config/rofi/theme.rasi"
+
+
+// Main //
+window {
+    height:                      26.4em;
+    width:                       50.4em;
+    transparency:                "real";
+    fullscreen:                  false;
+    enabled:                     true;
+    cursor:                      "default";
+    spacing:                     0em;
+    padding:                     0em;
+    border-radius: 31.5px;
+    border:  2;
+    border-color:                @accent;
+    background-color:            @accent-bg;
+}
+
+mainbox {
+    enabled:                     true;
+    spacing:                     0em;
+    padding:                     0em;
+    border-radius: 28px;
+    orientation:                 horizontal;
+    children:                    ["dummywall" , "listbox" ];
+    background-color:            transparent;
+}
+
+dummywall {
+    spacing:                     0em;
+    padding:                     0em;
+    width:                       33.3em;
+    expand:                      false;
+    orientation:                 horizontal;
+    children:                    [ "mode-switcher" , "inputbar" ];
+    background-color:            transparent;
+    background-image:            url("/home/kshiyo/.cache/wall.thmb", height);
+}
+
+// Modes //
+mode-switcher{
+    orientation:                 vertical;
+    enabled:                     true;
+    width:                       3.04em;
+    padding:                     7.36em 0.4em 7.36em 0.4em;
+    spacing:                     0.96em;
+    background-color:            transparent;
+    background-image:            url("/home/kshiyo/.cache/wall.blur", height);
+}
+
+button {
+    cursor:                      pointer;
+    border-color: transparent;
+     border: 2;
+    border-radius: 99999px;
+    background-color:            transparent;
+    text-color:                  @accent;
+}
+
+button selected {
+    background-color:            @accent;
+    border-radius: 28px;
+    text-color:                  @text;
+}
+
+
+
+// Inputs //
+inputbar {
+    enabled:                     true;
+    width:                       19.2em;
+    height:                      calc(0.8em + 6.4px);  
+    padding:                     23.2em 0.8em 2.4em 4em;          // 4px vertical, keep horizontal as needed
+    spacing:                     0em;
+    children:                    [ "entry" ];
+    background-color:            transparent;
+    
+}
+entry {
+    enabled:                     true;  
+    padding: 8px;
+    text-color:                  @accent;
+    background-color:            @main-bg;
+border-radius:99999px;
+    vertical-align:              0.5;  //cursor alignment            
+    horizontal-align:            0.0;             
+}
+
+
+// Lists //
+listbox {
+    spacing:                     0em;
+    padding:                     1.6em;
+    children:                    [ "dummy" , "listview" , "dummy" ];
+    background-color:            transparent;
+}
+listview {
+    enabled:                     true;
+    spacing:                     0em;
+    padding:                     0em;
+    columns:                     1;
+    lines:                       8;
+    cycle:                       true;
+    dynamic:                     true;
+    scrollbar:                   false;
+    layout:                      vertical;
+    reverse:                     false;
+    expand:                      false;
+    fixed-height:                true;
+    fixed-columns:               true;
+    cursor:                      "default";
+    background-color:            transparent;
+    text-color:                  @main-fg;
+}
+dummy {
+border-radius: 28px;
+    background-color:            transparent;
+}
+
+
+// Elements //
+element {
+    enabled:                     true;
+    spacing:                     0.64em;
+    padding:                     0.32em 0.32em 0.32em 1.2em;
+    cursor:                      pointer;
+    border-radius: 28px;
+    background-color:            transparent;
+    text-shadow: @text;
+    text-color:                  @text-opp;
+}
+element selected.normal {
+    background-color:            @accent;
+    text-color:                  @text;
+}
+element-icon {
+    size:                        2.24em;
+    cursor:                      inherit;
+    background-color:            transparent;
+    text-color:                  inherit;
+}
+element-text {
+    vertical-align:              0.5;
+    horizontal-align:            0.0;
+    cursor:                      inherit;
+    background-color:            transparent;
+    text-color:                  inherit;
+}
+// Error message //
+error-message {
+    text-color:                  @main-fg;
+    background-color:            @main-bg;
+    text-transform:              capitalize;
+    children:                    [ "textbox" ];
+}
+textbox {
+    text-color:                  inherit;
+    background-color:            inherit;
+    vertical-align:              0.5;
+    horizontal-align:            0.5;
+}

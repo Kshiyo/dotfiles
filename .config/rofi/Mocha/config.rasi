@@ -1,0 +1,7 @@
+
+@theme "catppuccin-default"
+
+
+configuration {
+    combi-hide-mode-prefix: true;
+}

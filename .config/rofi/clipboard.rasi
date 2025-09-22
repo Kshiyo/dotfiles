@@ -1,0 +1,143 @@
+@import "theme"
+@theme "~/.config/rofi/theme.rasi"
+
+* {
+  selected-active-foreground:  @accent;
+  lightfg:                     @text;
+  separatorcolor:              @accent;
+  urgent-foreground:           @red;
+  alternate-urgent-background: @lightbg;
+  lightbg:                     @mantle;
+  background-color:            transparent;
+  border-color:                @foreground;
+  normal-background:           @background;
+  selected-urgent-background:  @red;
+  alternate-active-background: @lightbg;
+  spacing:                     2;
+  alternate-normal-foreground: @foreground;
+  urgent-background:           @background;
+  selected-normal-foreground:  @text;
+  active-foreground:           @blue;
+  background:                  @base;
+  selected-active-background:  @blue;
+  active-background:           @background;
+  selected-normal-background:  @accent;
+  alternate-normal-background: @lightbg;
+  foreground:                  @text;
+  selected-urgent-foreground:  @background;
+  normal-foreground:           @foreground;
+  alternate-urgent-foreground: @red;
+  alternate-active-foreground: @blue;
+
+}
+element {
+    padding: 4px ;
+    cursor:  pointer;
+    spacing: 5px ;
+    border:  0;
+    text-color:  @text-opp;
+}
+
+element selected.normal {
+    padding: 10px ;
+    background-color: @selected-normal-background;
+    border-radius: 7px;
+    text-color:       @selected-normal-foreground;
+}
+
+element-text {
+    background-color: transparent;
+    cursor:           inherit;
+    highlight:        inherit;
+    text-color:       inherit;
+}
+element-icon {
+    background-color: transparent;
+    size:             1.100em ;
+    cursor:           inherit;
+    text-color:       inherit;
+}
+window {
+    padding:         0;
+    border-radius: 15px;
+    border-color:                @accent;
+    background-color:            @accent-bg;
+    border:           1;
+}
+mainbox {
+    padding: 0;
+    border:  0;
+     background-image:            url("/home/kshiyo/.cache/wall.blur", width);
+}
+
+textbox {
+    text-color: @foreground;
+}
+listview {
+    spacing:                     1em;
+    padding:                     1.5em;
+    scrollbar:    false;
+    border-color: @separatorcolor;
+    fixed-height: 0;
+    lines: 5;
+    border:       0;
+}
+scrollbar {
+    width:        4px ;
+    padding:      0;
+    handle-width: 8px ;
+    border:       0;
+    handle-color: @normal-foreground;
+}
+sidebar {
+    border-color: @separatorcolor;
+    border:       0 ;
+}
+button {
+    cursor:     pointer;
+    spacing:    0;
+    text-color: @normal-foreground;
+}
+button selected {
+    background-color: @selected-normal-background;
+    text-color:       @selected-normal-foreground;
+}
+num-filtered-rows {
+    expand:     false;
+    text-color: Gray;
+}
+num-rows {
+    expand:     false;
+    text-color: Gray;
+}
+textbox-num-sep {
+    expand:     false;
+    str:        "/";
+    text-color: Gray;
+}
+inputbar {
+    padding:    1px ;
+    margin:     1em ;
+    text-color: @accent;
+    children:   [ "textbox-prompt-colon", "entry","case-indicator" ];
+}
+case-indicator {
+  
+    text-color: @accent;
+}
+entry {
+    text-color:        @accent;
+    cursor:            text;
+    spacing:           0;
+    placeholder-color: Gray;
+    
+}
+prompt {
+   
+    text-color: @normal-foreground;
+}
+textbox-prompt-colon {
+    expand:     false;
+     str:       "→";
+    text-color: @accent;
+}

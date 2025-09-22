@@ -1,0 +1,54 @@
+@import "colors";
+
+
+* {
+  all: unset;
+}
+
+/* Calendar */
+.cal {
+  font-family: "JetBrainsMono Nerd Font";  
+  font-size: 14px;
+  font-weight: normal;
+  padding: 3px;
+}
+
+.cal-in {
+    background-color: rgba(26, 26, 26, 0.5);
+    border-radius: 20px;
+    padding: 0px 0px;
+    color: #b3b3b3;
+} 
+
+.cal.highlight {
+  padding: 10px;
+}
+
+calender {
+  color: #ffffff;
+}
+
+calendar:selected { //selected date, default current date (accented)
+  background-color: $accent;
+  border-radius: 20px;
+  padding: 0px 0px 0px 0px;
+  color: $text; 
+}
+
+calendar.header {
+  color: $accent; // year and month (accented)
+  font-weight: bold;
+}
+
+calendar.button {
+  color: #b9b9b9;
+}
+
+calendar.highlight {
+  color: #ffffff;   // days
+  font-weight: bold;
+}
+
+calendar:indeterminate {
+  color: #646161;  // not current month dates
+}
