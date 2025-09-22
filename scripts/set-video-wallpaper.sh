@@ -1,5 +1,5 @@
 #!/usr/bin/env nix-shell
-#!nix-shell -i bash -p python313Packages.colorthief ffmpeg
+#!nix-shell -i bash -p python313Packages.colorthief 
 
 # Check if video path is provided
 if [[ -z "$1" ]]; then
@@ -8,11 +8,13 @@ if [[ -z "$1" ]]; then
 fi
 
 VIDEO="$1"
+VIDEO_NAME=$(basename "$VIDEO")
 CACHE_FILE="$HOME/.cache/video_wallpaper_colors.json"
 TEMPLATE="$HOME/.cache/palette-output/"
-TEMP_FRAME="$HOME/.cache/video_middle_frame.jpg"
+TEMP_FRAME_PATH="$HOME/.cache/video-wallpaper-frames"
+TEMP_FRAME="$TEMP_FRAME_PATH/$VIDEO_NAME.jpg"
 
-# Create cache file if it doesn't exist
+# Create cache directories if they don't exist
 [[ -f "$CACHE_FILE" ]] || echo "{}" > "$CACHE_FILE"
 
 # Check if video file exists
@@ -21,33 +23,32 @@ if [[ ! -f "$VIDEO" ]]; then
     exit 1
 fi
 
-VIDEO_NAME=$(basename "$VIDEO")
+echo "Processing video: $VIDEO_NAME"
 
-# ALWAYS extract the middle frame first (needed for wall.thmb and wall.blur)
-echo " Processing video: $VIDEO_NAME"
-
-# Get video duration in seconds using ffprobe
-echo " Getting video duration..."
-DURATION=$(ffprobe -i "$VIDEO" -show_entries format=duration -v quiet -of csv="p=0")
-
-if [[ -z "$DURATION" ]] || [[ "$DURATION" == "N/A" ]]; then
-    echo " Could not determine video duration"
-    exit 1
-fi
-
-# Calculate middle timestamp (duration / 2)
-MIDDLE_TIMESTAMP=$(python3 -c "print(f'{float('$DURATION') / 2:.2f}')")
-
-echo " Video duration: ${DURATION}s, extracting frame at: ${MIDDLE_TIMESTAMP}s"
-
-# Extract middle frame using ffmpeg (ALWAYS, regardless of cache)
-echo " Extracting middle frame..."
-ffmpeg -i "$VIDEO" -ss "$MIDDLE_TIMESTAMP" -frames:v 1 -q:v 2 -y "$TEMP_FRAME" -loglevel quiet
-
+mkdir -p "$TEMP_FRAME_PATH"
+# Check if video frame already exists
 if [[ ! -f "$TEMP_FRAME" ]]; then
-    echo " Failed to extract frame from video"
-    exit 1
+    echo "Extracting middle frame..."
+    
+    # Get video duration
+    DURATION=$(ffprobe -i "$VIDEO" -show_entries format=duration -v quiet -of csv="p=0")
+    
+    if [[ -z "$DURATION" ]] || [[ "$DURATION" == "N/A" ]]; then
+        echo "Could not determine video duration"
+        exit 1
+    fi
+    
+    # Calculate middle timestamp
+    MIDDLE_TIMESTAMP=$(python3 -c "print(f'{float('$DURATION') / 2:.2f}')")
+    
+    echo "Video duration: ${DURATION}s, extracting frame at: ${MIDDLE_TIMESTAMP}s"
+    
+    # Extract middle frame with optimized settings
+    ffmpeg -ss "$MIDDLE_TIMESTAMP" -i "$VIDEO" -frames:v 1 -q:v 2 -y "$TEMP_FRAME" -loglevel quiet
+else
+    echo "Using cached frame for $VIDEO_NAME"
 fi
+
 
 # Now check if video color exists in cache
 COLOR=$(jq -r --arg video "$VIDEO_NAME" '.[$video] // empty' "$CACHE_FILE")
