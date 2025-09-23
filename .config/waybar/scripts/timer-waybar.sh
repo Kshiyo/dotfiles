@@ -53,12 +53,15 @@ if (( remaining > 0 )); then
     # Remove alerted marker if still running
     rm -f "$ALERTED_FILE"
 else
-    if [ ! -f "$ALERTED_FILE" ]; then
+   if [ ! -f "$ALERTED_FILE" ]; then
         touch "$ALERTED_FILE"
-        (
-            notify-send "Timer" "Time's up!"
-            mpv $HOME/.config/waybar/assets/timer_notification.mp3 --volume=150 --no-terminal --really-quiet    
-        ) &
+        {
+            mpv "$HOME/.config/waybar/assets/timer_notification.mp3" --volume=150 --no-terminal --really-quiet --loop &
+            action=$(notify-send "Timer" "Time's up!" --action="dismiss=Stop" -u critical -t 0 --wait)
+            if [ "$action" = "dismiss" ]; then
+                pkill -f "timer_notification.mp3"
+            fi
+        } &
     fi
     echo "󰔛" 
 fi
